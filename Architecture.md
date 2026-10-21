@@ -32,7 +32,9 @@ See also`.
 
 Three families share the catalog:
 
-- `sks-*` — 55 shikanime org-neutral workflow skills.
+- `sks-*` — 59 shikanime org-neutral workflow skills, sharing the
+  `sks-context` ecosystem skill that sets the environment assumptions and
+  doctrine every sibling builds on.
 - `cpn-*` — one skill, `cpn-release-patch`, for cloud-pi-native specifics.
 - `nixpkgs-pr-review` — one skill for upstream NixOS review.
 
