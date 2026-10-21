@@ -9,14 +9,15 @@ out and what each piece is for.
 ```
 skills/<name>/SKILL.md    one directory per catalog skill (57 skills)
          /evals/evals.json    prompts + objective assertions
-         /references/*.md     org-specific conventions, loaded on demand
+         /references/*.md     load-conditioned notes: org conventions + deep-dives
 profiles/<name>/           one Hermes profile distribution per directory
 modules/                   Nix flake modules (flake/home/nixos) for the devenv
 skills.json                catalog manifest (name, description, path per skill)
 package.json               npm mirror of the manifest (agents.skills)
+pyproject.toml             Python dev stack manifest (ruff for catalog scripts)
 README.md                  installation + full catalog table
 AGENTS.md                  repo conventions (VCS, commits, protection)
-.github/workflows/         CI (Integration, Nix, Release, Commands)
+.github/workflows/         CI (Integration, Nix, Release)
 ```
 
 ## Skill directories
@@ -38,6 +39,9 @@ Three families share the catalog:
 Org specifics never live in the body: they sit in per-skill
 `references/<org>.md` files (e.g. `skills/sks-commit/references/shikanime.md`,
 `.../cloud-pi-native.md`) and load only when working in that org.
+`references/` also holds org-neutral deep-dives pulled out of bodies —
+long recipes, recovery tables — each behind an explicit load condition:
+read the file only when its condition fires.
 
 ## Profiles
 
