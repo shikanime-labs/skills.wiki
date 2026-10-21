@@ -20,37 +20,37 @@ AGENTS.md                  repo conventions (VCS, commits, protection)
 .github/workflows/         CI (Integration, Nix, Release)
 ```
 
-## Skill directories
+## Skill Directories
 
 Every skill is a directory holding a `SKILL.md` following the
-[Agent Skills](https://agentskills.io/specification) spec — frontmatter
-(`name` equal to the directory, `description` as an imperative `Use when …`
-≤200 chars, `version`, `author`, `license: Apache-2.0`, `platforms`,
-`metadata.hermes.tags`, `metadata.hermes.related_skills`) plus a body with the
+[Agent Skills](https://agentskills.io/specification) spec. The frontmatter carries
+`name` equal to the directory, `description` as an imperative `Use when …`
+of at most 200 chars, `version`, `author`, `license: Apache-2.0`, `platforms`,
+`metadata.hermes.tags`, and `metadata.hermes.related_skills`. The body follows the
 fixed section order `When to Use / Procedure / Pitfalls / Verification /
 See also`.
 
 Three families share the catalog:
 
-- `sks-*` (55) — shikanime org-neutral workflow skills.
-- `cpn-*` (1: `cpn-release-patch`) — cloud-pi-native specifics.
-- `nixpkgs-pr-review` (1) — upstream NixOS review.
+- `sks-*` — 55 shikanime org-neutral workflow skills.
+- `cpn-*` — one skill, `cpn-release-patch`, for cloud-pi-native specifics.
+- `nixpkgs-pr-review` — one skill for upstream NixOS review.
 
 Org specifics never live in the body: they sit in per-skill
-`references/<org>.md` files (e.g. `skills/sks-commit/references/shikanime.md`,
-`.../cloud-pi-native.md`) and load only when working in that org.
+`references/<org>.md` files such as `skills/sks-commit/references/shikanime.md`
+and `.../cloud-pi-native.md`, and load only when working in that org.
 `references/` also holds org-neutral deep-dives pulled out of bodies —
-long recipes, recovery tables — each behind an explicit load condition:
-read the file only when its condition fires.
+long recipes and recovery tables — each behind an explicit load condition.
+Read the file only when its condition fires.
 
 ## Profiles
 
 `profiles/<name>/` carries one Hermes profile distribution per directory:
-`distribution.yaml` (name, version, description, author), `SOUL.md` persona,
-`config.yaml` settings, `cron/jobs.json` scheduled prompts. Current profiles:
-`coder`, `commander`, `designer`, `neuromancer` — each ships one
+`distribution.yaml` with name, version, description, and author; a `SOUL.md` persona;
+`config.yaml` settings; `cron/jobs.json` scheduled prompts. Current profiles are
+`coder`, `commander`, `designer`, and `neuromancer` — each ships one
 `weekly-veille-technologique` cron job. Install with
-`hermes profile install --name <name> --force profiles/<name>`; credential
+`hermes profile install --name <name> --force profiles/<name>`. Credential
 values are blanked in-repo and filled after install.
 
 ## Provenance model
@@ -61,12 +61,12 @@ values are blanked in-repo and filled after install.
 - **User-authored skills** stay user-local in the harness skill mirror and
   never ship in this repo; the catalog ships only its own families.
 - **Registration is triple**: a skill exists only when it appears in the
-  `skills/` tree, the `README.md` catalog table, and both manifests
-  (`skills.json` + `package.json` `agents.skills`). All 57 entries are
+  `skills/` tree, the `README.md` catalog table, and both manifests,
+  `skills.json` plus `package.json` `agents.skills`. All 57 entries are
   consistent across the four surfaces.
 
-## Dev environment
+## Dev Environment
 
-`flake.nix` (flake-parts + devenv + devlib + git-hooks + treefmt-nix) exposes
-`nix develop` — the shell carries the git hooks, `nix fmt`, and the rumdl
+`flake.nix` combines flake-parts, devenv, devlib, git-hooks, and treefmt-nix. It exposes
+`nix develop`. The shell carries the git hooks, `nix fmt`, and the rumdl
 markdown linter used as local gates.

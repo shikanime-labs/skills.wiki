@@ -6,55 +6,56 @@ How a skill change lands in
 are enforced by branch protection, CI, or repo convention — each cites its
 source in the tree.
 
-## 1. Isolate
+## Isolate
 
-Work in a fresh [jj](https://jj-vcs.github.io/) workspace per unit
-(`sks-delegate`), pinned to `main@origin`; never author in a dirty checkout.
+Work in a fresh [jj](https://jj-vcs.github.io/) workspace per unit driven by `sks-delegate`,
+pinned to `main@origin`. Never author in a dirty checkout.
 `jj git fetch` before starting — stale clones produce empty-diff PRs.
 
-## 2. Content gates (convention: `AGENTS.md`, `sks-skill-authoring`)
+## Content Gates
 
 - Frontmatter complete and `name` equals the directory.
 - Description: imperative `Use when …`, ≤200 characters.
 - Body section order: `When to Use / Procedure / Pitfalls / Verification /
-  See also` (`## Pitfalls`, never `## Gotchas`).
+  See also`. Use `## Pitfalls`, never `## Gotchas`.
 - `evals/evals.json` updated in the same commit; assertions must survive the
   final body edit.
 - Registered in all three surfaces: `README.md` table, `skills.json`,
   `package.json` `agents.skills`.
-- Markdown wrapped at 80 columns (MD013/MD032 are the common CI failures).
+- Markdown wrapped at 80 columns. MD013/MD032 are the common CI failures.
 
-## 3. Commit (convention: `AGENTS.md`, `sks-commit`)
+## Commit
 
-Plain-text capitalized title, no conventional-commit prefix; labeled body
-lines (`Design:`, `Related:`, `Issue: #N`); `Signed-off-by:` footer (signed
-commits required); `Co-authored-by: Automata <automata@shikanime.studio>`
+Plain-text capitalized title with no conventional-commit prefix. Use labeled body
+lines `Design:`, `Related:`, and `Issue: #N`. Add the `Signed-off-by:` footer
+because signed commits are required, plus the `Co-authored-by: Automata <automata@shikanime.studio>`
 trailer. Run `nix fmt` before committing.
 
-## 4. CI (enforced: `.github/workflows/`)
+## CI
 
 [Integration](https://github.com/shikanime-labs/skills/blob/main/.github/workflows/integration.yaml)
-fires on PRs to `main` and `gh/*/*/base` (non-draft) and calls
+fires on non-draft PRs to `main` and `gh/*/*/base` and calls
 [nix.yaml](https://github.com/shikanime-labs/skills/blob/main/.github/workflows/nix.yaml):
 Nix checks across a matrix with Cachix push. Locally the same gates run as
-`nix develop -c nix fmt` (treefmt incl. rumdl) and the evals assertions.
+`nix develop -c nix fmt` under treefmt including rumdl, and the evals assertions.
 
-## 5. Review (enforced: `CODEOWNERS` = `@shikanime-labs/core` on `*`)
+## Review
 
-One approving review required; review per `sks-pr-review` (YAGNI, root-cause,
-conventions). Fastlane exception: `sks-fastlane` merges trivial hotfixes
+`CODEOWNERS` sets `@shikanime-labs/core` on `*`, so one approving review is required.
+Review per `sks-pr-review` covers YAGNI, root-cause, and conventions.
+Fastlane exception: `sks-fastlane` merges trivial hotfixes
 without human review once CI is green.
 
-## 6. Land (enforced: branch protection)
+## Land
 
-`gh pr merge --squash` after review and green checks; linear history, no
-merge commits. PR↔issue linkage is Development metadata
-(`addCloseIssueReferences`), never a closing keyword in the body; the linked
+Branch protection enforces this gate. Run `gh pr merge --squash` after review and green
+checks. History stays linear with no merge commits. PR↔issue linkage is Development metadata through
+`addCloseIssueReferences`, never a closing keyword in the body. The linked
 issue closes deliberately after the ledger is verified.
 
-## Not visible in the tree
+## Rulesets Outside the Tree
 
-Rulesets beyond what `AGENTS.md` states (approvals, signed commits,
-squash-merge) are org settings, not repo files — treat `AGENTS.md` "Protect
+Rulesets beyond what `AGENTS.md` states — approvals, signed commits,
+squash-merge — are org settings, not repo files. Treat `AGENTS.md` "Protect
 `main`" as the source of truth and verify live settings before relying on a
 bypass.

@@ -1,5 +1,5 @@
 <!-- owner: Automata | zone: technical | purpose: Index of the shikanime-labs/skills catalog wiki -->
-# Skills Catalog Wiki
+# Skills Catalog
 
 Technical documentation for
 [shikanime-labs/skills](https://github.com/shikanime-labs/skills) — a curated
@@ -12,9 +12,9 @@ catalog of self-improved agent skills for
 - [Operations](Operations) — catalog sweeps, curating, syncing, releases.
 - [Process](Process) — how a skill lands: gates from edit to merge.
 
-## Quick pointers
+## Quick Pointers
 
-- Install: `npx skills add shikanime-labs/skills`, `hermes skills tap add
+- Install through `npx skills add shikanime-labs/skills`, `hermes skills tap add
   shikanime-labs/skills`, npm `@shikanime-labs/skills`, or copy a directory
   — see the repo [README](https://github.com/shikanime-labs/skills#readme).
 - Catalog table of all 57 skills with descriptions: repo `README.md`.
