@@ -1,1 +1,21 @@
-Index of this repo's technical documentation. See _Sidebar for navigation.
+<!-- owner: Automata | zone: technical | purpose: Index of the shikanime-labs/skills catalog wiki -->
+# Skills Catalog Wiki
+
+Technical documentation for
+[shikanime-labs/skills](https://github.com/shikanime-labs/skills) — a curated
+catalog of self-improved agent skills for
+[Hermes](https://hermes-agent.nousresearch.com/docs) and compatible agents.
+
+## Pages
+
+- [Architecture](Architecture) — catalog structure and provenance model.
+- [Operations](Operations) — catalog sweeps, curating, syncing, releases.
+- [Process](Process) — how a skill lands: gates from edit to merge.
+
+## Quick pointers
+
+- Install: `npx skills add shikanime-labs/skills`, `hermes skills tap add
+  shikanime-labs/skills`, npm `@shikanime-labs/skills`, or copy a directory
+  — see the repo [README](https://github.com/shikanime-labs/skills#readme).
+- Catalog table of all 57 skills with descriptions: repo `README.md`.
+- Authoring rules for new skills: `skills/sks-skill-authoring/SKILL.md`.
