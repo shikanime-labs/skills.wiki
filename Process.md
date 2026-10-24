@@ -42,7 +42,7 @@ Nix checks across a matrix with Cachix push. Locally the same gates run as
 ## Review
 
 `CODEOWNERS` sets `@shikanime-labs/core` on `*`, so one approving review is required.
-Review per `sks-pr-review` covers YAGNI, root-cause, and conventions.
+Review per `sks-review` covers YAGNI, root-cause, and conventions.
 Fastlane exception: `sks-fastlane` merges trivial hotfixes
 without human review once CI is green.
 

@@ -30,13 +30,14 @@ of at most 200 chars, `version`, `author`, `license: Apache-2.0`, `platforms`,
 fixed section order `When to Use / Procedure / Pitfalls / Verification /
 See also`.
 
-Three families share the catalog:
+Two families share the catalog:
 
-- `sks-*` — 59 shikanime org-neutral workflow skills, sharing the
+- `sks-*` — shikanime org-neutral workflow skills, sharing the
   `sks-context` ecosystem skill that sets the environment assumptions and
-  doctrine every sibling builds on.
+  doctrine every sibling builds on. `sks-review` routes both the org-repo
+  PR pass and the upstream NixOS review strategy
+  (`skills/sks-review/references/nixpkgs.md`).
 - `cpn-*` — one skill, `cpn-release-patch`, for cloud-pi-native specifics.
-- `nixpkgs-pr-review` — one skill for upstream NixOS review.
 
 Org specifics never live in the body: they sit in per-skill
 `references/<org>.md` files such as `skills/sks-commit/references/shikanime.md`
