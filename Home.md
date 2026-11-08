@@ -17,5 +17,5 @@ catalog of self-improved agent skills for
 - Install through `npx skills add shikanime-labs/skills`, `hermes skills tap add
   shikanime-labs/skills`, npm `@shikanime-labs/skills`, or copy a directory
   — see the repo [README](https://github.com/shikanime-labs/skills#readme).
-- Catalog table of all 57 skills with descriptions: repo `README.md`.
+- Catalog table of all 49 skills with descriptions: repo `README.md`.
 - Authoring rules for new skills: `skills/sks-skill-authoring/SKILL.md`.

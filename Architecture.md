@@ -7,7 +7,7 @@ out and what each piece is for.
 ## Tree
 
 ```
-skills/<name>/SKILL.md    one directory per catalog skill (57 skills)
+skills/<name>/SKILL.md    one directory per catalog skill (49 skills)
          /evals/evals.json    prompts + objective assertions
          /references/*.md     load-conditioned notes: org conventions + deep-dives
 profiles/<name>/           one Hermes profile distribution per directory
@@ -65,7 +65,7 @@ values are blanked in-repo and filled after install.
   never ship in this repo; the catalog ships only its own families.
 - **Registration is triple**: a skill exists only when it appears in the
   `skills/` tree, the `README.md` catalog table, and both manifests,
-  `skills.json` plus `package.json` `agents.skills`. All 57 entries are
+  `skills.json` plus `package.json` `agents.skills`. All 49 entries are
   consistent across the four surfaces.
 
 ## Dev Environment
