@@ -26,7 +26,9 @@ pinned to `main@origin`. Never author in a dirty checkout.
 
 ## Commit
 
-Plain-text capitalized title with no conventional-commit prefix. Use labeled body
+Plain-text capitalized title with no conventional-commit prefix. Subject casing
+is sentence case per `sks-commit`'s subject-casing rule — no Title Case, no
+ALL-CAPS skill shorthands. Use labeled body
 lines `Design:`, `Related:`, and `Issue: #N`. Add the `Signed-off-by:` footer
 because signed commits are required, plus the `Co-authored-by: Automata <automata@shikanime.studio>`
 trailer. Run `nix fmt` before committing.
