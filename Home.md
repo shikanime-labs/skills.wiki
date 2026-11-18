@@ -18,5 +18,6 @@ catalog of self-improved agent skills for
   shikanime-labs/skills`, npm `@shikanime-labs/skills`, or copy a directory
   — see the repo [README](https://github.com/shikanime-labs/skills#readme).
 - Catalog table of all 49 skills with descriptions: repo `README.md`.
+- Agent workflow map: in-repo [`docs/agent-workflow.md`](https://github.com/shikanime-labs/skills/blob/main/docs/agent-workflow.md).
 - Authoring rules for new skills: in-repo
   [`docs/authoring-practices.md`](https://github.com/shikanime-labs/skills/blob/main/docs/authoring-practices.md).
