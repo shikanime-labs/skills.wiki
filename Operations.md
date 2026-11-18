@@ -34,8 +34,10 @@ Scheduled or on-demand audits that enumerate the catalog against reality:
 
 ## Skill Lifecycle Operations
 
-- **Create** — `sks-skill-authoring`: ground the body in a real execution,
-  write evals, register in all three surfaces, ship.
+- **Create** — authoring rules in in-repo
+  [`docs/authoring-practices.md`](https://github.com/shikanime-labs/skills/blob/main/docs/authoring-practices.md):
+  ground the body in a real execution, write evals, register in all three
+  surfaces, ship.
 - **Curate** — `sks-curate`: rework/compress/token-optimize an existing
   skill. Evals are refreshed in the same commit.
 - **Release** — `sks-release`: gate on green `main`, bump the manifest

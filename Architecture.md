@@ -59,8 +59,9 @@ values are blanked in-repo and filled after install.
 ## Provenance model
 
 - **Org-authored skills** carry `author: Automata` in frontmatter and are
-  distilled from real executions under the authoring rules of
-  `sks-skill-authoring`.
+  distilled from real executions under the in-repo
+  [`docs/authoring-practices.md`](https://github.com/shikanime-labs/skills/blob/main/docs/authoring-practices.md)
+  rules.
 - **User-authored skills** stay user-local in the harness skill mirror and
   never ship in this repo; the catalog ships only its own families.
 - **Registration is triple**: a skill exists only when it appears in the
