@@ -10,6 +10,8 @@ out and what each piece is for.
 skills/<name>/SKILL.md    one directory per catalog skill (49 skills)
          /evals/evals.json    prompts + objective assertions
          /references/*.md     load-conditioned notes: org conventions + deep-dives
+docs/                      canonical agent-facing knowledge: agent-workflow.md
+                           (skill map by concern) + authoring-practices.md
 profiles/<name>/           one Hermes profile distribution per directory
 modules/                   Nix flake modules (flake/home/nixos) for the devenv
 skills.json                catalog manifest (name, description, path per skill)
@@ -55,6 +57,16 @@ Read the file only when its condition fires.
 `weekly-veille-technologique` cron job. Install with
 `hermes profile install --name <name> --force profiles/<name>`. Credential
 values are blanked in-repo and filled after install.
+
+## Canonical docs
+
+`docs/` is canonical for agent-facing knowledge: `docs/agent-workflow.md` maps
+the 48 `sks-*` skills by concern with their load conditions, and
+`docs/authoring-practices.md` carries the loading model and authoring rules.
+Agents read the repository, not the `.wiki.git` remote, so a workflow fact that
+lives only in the wiki is invisible at runtime — the wiki stays a rendered human
+index that links outward to these files. Entry pointers to `agent-workflow.md`
+sit in `sks-context`, `sks-doc`, `sks-plan` and `sks-curate`.
 
 ## Provenance model
 
