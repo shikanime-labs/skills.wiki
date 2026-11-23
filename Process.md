@@ -50,10 +50,15 @@ without human review once CI is green.
 
 ## Land
 
-Branch protection enforces this gate. Run `gh pr merge --squash` after review and green
-checks. History stays linear with no merge commits. PR↔issue linkage is Development metadata through
-`addCloseIssueReferences`, never a closing keyword in the body. The linked
-issue closes deliberately after the ledger is verified.
+Branch protection enforces this gate. A lone PR lands with
+`gh pr merge --squash` after review and green checks. A native stack lands
+top-first: run the gates for every PR the merge will land, then
+`gh stack merge <top-pr> --yes --squash` — GitHub waterfalls that PR and
+every unmerged parent below in one action; never merge links one at a time
+from the base. History stays linear with no merge commits. PR↔issue linkage
+is Development metadata through `addCloseIssueReferences`, never a closing
+keyword in the body. The linked issue closes deliberately after the ledger
+is verified.
 
 ## Rulesets Outside the Tree
 
