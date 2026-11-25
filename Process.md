@@ -38,8 +38,11 @@ trailer. Run `nix fmt` before committing.
 [Integration](https://github.com/shikanime-labs/skills/blob/main/.github/workflows/integration.yaml)
 fires on non-draft PRs to `main` and `gh/*/*/base` and calls
 [nix.yaml](https://github.com/shikanime-labs/skills/blob/main/.github/workflows/nix.yaml):
-Nix checks across a matrix with Cachix push. Locally the same gates run as
-`nix develop -c nix fmt` under treefmt including rumdl, and the evals assertions.
+Nix checks across a matrix with Cachix push. A separate
+[Format](https://github.com/shikanime-labs/skills/blob/main/.github/workflows/format.yaml)
+workflow runs `uvx rumdl check skills/` on every PR, failing CI on markdown
+drift. Locally the same gates run as `nix develop -c nix fmt` under treefmt
+including rumdl, and the evals assertions.
 
 ## Review
 

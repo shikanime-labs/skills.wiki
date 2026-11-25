@@ -19,7 +19,7 @@ package.json               npm mirror of the manifest (agents.skills)
 pyproject.toml             Python dev stack manifest (ruff for catalog scripts)
 README.md                  installation + full catalog table
 AGENTS.md                  repo conventions (VCS, commits, protection)
-.github/workflows/         CI (Integration, Nix, Release)
+.github/workflows/         CI (Integration, Nix, Release, Format)
 ```
 
 ## Skill Directories
