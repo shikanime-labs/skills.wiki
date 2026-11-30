@@ -7,7 +7,11 @@ out and what each piece is for.
 ## Tree
 
 ```
-skills/<name>/SKILL.md    one directory per catalog skill (49 skills)
+skills/workflow/<name>/SKILL.md   lifecycle skills (one directory per skill)
+skills/edit/<name>/SKILL.md       authoring skills; `sks-edit` is the umbrella
+                                  routing to the `sks-edit-<subject>` skills,
+                                  and `sks-edit-text` carries the shared
+                                  references/ (66 skills total)
          /evals/evals.json    prompts + objective assertions
          /references/*.md     load-conditioned notes: org conventions + deep-dives
 docs/                      canonical agent-facing knowledge: agent-workflow.md
@@ -32,17 +36,22 @@ of at most 200 chars, `version`, `author`, `license: Apache-2.0`, `platforms`,
 fixed section order `When to Use / Procedure / Pitfalls / Verification /
 See also`.
 
-Two families share the catalog:
+The catalog splits into two directories:
 
-- `sks-*` — shikanime org-neutral workflow skills, sharing the
-  `sks-context` ecosystem skill that sets the environment assumptions and
-  doctrine every sibling builds on. `sks-review` routes both the org-repo
-  PR pass and the upstream NixOS review strategy
-  (`skills/sks-review/references/nixpkgs.md`).
-- `cpn-*` — one skill, `cpn-release-patch`, for cloud-pi-native specifics.
+- `skills/workflow/` — the `sks-*` lifecycle skills (org-neutral workflow),
+  sharing the `sks-context` ecosystem skill that sets the environment
+  assumptions and doctrine every sibling builds on. `sks-audit` is an
+  umbrella routing each audit surface to its `sks-audit-<surface>` sibling;
+  `sks-review` routes both the org-repo PR pass and the upstream NixOS
+  review strategy (`skills/workflow/sks-review/references/nixpkgs.md`).
+  `cpn-release-patch` covers cloud-pi-native specifics.
+- `skills/edit/` — the authoring family: `sks-edit` is the umbrella whose
+  match table routes to the `sks-edit-<subject>` skills (ts, nix, text,
+  github-text, skill, sops-secrets, kubernetes-manifests).
 
 Org specifics never live in the body: they sit in per-skill
-`references/<org>.md` files such as `skills/sks-commit/references/shikanime.md`
+`references/<org>.md` files such as
+`skills/workflow/sks-commit/references/shikanime.md`
 and `.../cloud-pi-native.md`, and load only when working in that org.
 `references/` also holds org-neutral deep-dives pulled out of bodies —
 long recipes and recovery tables — each behind an explicit load condition.
@@ -61,7 +70,7 @@ values are blanked in-repo and filled after install.
 ## Canonical docs
 
 `docs/` is canonical for agent-facing knowledge: `docs/agent-workflow.md` maps
-the 48 `sks-*` skills by concern with their load conditions, and
+the catalog skills by concern with their load conditions, and
 `docs/authoring-practices.md` carries the loading model and authoring rules.
 Agents read the repository, not the `.wiki.git` remote, so a workflow fact that
 lives only in the wiki is invisible at runtime — the wiki stays a rendered human
@@ -78,7 +87,7 @@ sit in `sks-context`, `sks-doc`, `sks-plan` and `sks-curate`.
   never ship in this repo; the catalog ships only its own families.
 - **Registration is triple**: a skill exists only when it appears in the
   `skills/` tree, the `README.md` catalog table, and both manifests,
-  `skills.json` plus `package.json` `agents.skills`. All 49 entries are
+  `skills.json` plus `package.json` `agents.skills`. All 66 entries are
   consistent across the four surfaces.
 
 ## Dev Environment
