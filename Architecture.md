@@ -11,7 +11,10 @@ skills/workflow/<name>/SKILL.md   lifecycle skills (one directory per skill)
 skills/edit/<name>/SKILL.md       authoring skills; `sks-edit` is the umbrella
                                   routing to the `sks-edit-<subject>` skills,
                                   and `sks-edit-text` carries the shared
-                                  references/ (66 skills total)
+                                  references/
+skills/audit/<name>/SKILL.md      audit surfaces; `sks-audit` is the umbrella
+                                  routing to the `sks-audit-<surface>` skills
+                                  (66 skills total)
          /evals/evals.json    prompts + objective assertions
          /references/*.md     load-conditioned notes: org conventions + deep-dives
 docs/                      canonical agent-facing knowledge: agent-workflow.md
@@ -40,14 +43,15 @@ The catalog splits into two directories:
 
 - `skills/workflow/` — the `sks-*` lifecycle skills (org-neutral workflow),
   sharing the `sks-context` ecosystem skill that sets the environment
-  assumptions and doctrine every sibling builds on. `sks-audit` is an
-  umbrella routing each audit surface to its `sks-audit-<surface>` sibling;
+  assumptions and doctrine every sibling builds on.
   `sks-review` routes both the org-repo PR pass and the upstream NixOS
   review strategy (`skills/workflow/sks-review/references/nixpkgs.md`).
   `cpn-release-patch` covers cloud-pi-native specifics.
 - `skills/edit/` — the authoring family: `sks-edit` is the umbrella whose
   match table routes to the `sks-edit-<subject>` skills (ts, nix, text,
   github-text, skill, sops-secrets, kubernetes-manifests).
+- `skills/audit/` — the audit family: `sks-audit` is the umbrella routing
+  each surface to its `sks-audit-<surface>` sibling.
 
 Org specifics never live in the body: they sit in per-skill
 `references/<org>.md` files such as
