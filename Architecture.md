@@ -7,14 +7,24 @@ out and what each piece is for.
 ## Tree
 
 ```
-skills/workflow/<name>/SKILL.md   lifecycle skills (one directory per skill)
-skills/edit/<name>/SKILL.md       authoring skills; `sks-edit` is the umbrella
-                                  routing to the `sks-edit-<subject>` skills,
-                                  and `sks-edit-text` carries the shared
-                                  references/
-skills/audit/<name>/SKILL.md      audit surfaces; `sks-audit` is the umbrella
-                                  routing to the `sks-audit-<surface>` skills
-                                  (66 skills total)
+skills/devops/<name>/SKILL.md           operates a running system: release cut,
+                                        patch backport, milestone train, repo
+                                        bootstrap, landing, maintenance (5)
+skills/software-development/<name>/     operates on code: the authoring family
+                                        (`sks-edit` umbrella routing to
+                                        `sks-edit-<subject>`, shared base
+                                        references in `sks-edit-text/
+                                        references/`), the local code loop,
+                                        the GitHub code-review loop (33)
+skills/security/<name>/SKILL.md         audit surfaces; `sks-audit` is the
+                                        umbrella routing to the
+                                        `sks-audit-<surface>` skills (11)
+skills/productivity/<name>/SKILL.md     information about work: planning, board
+                                        loops, reporting, context, docs, gists
+                                        (6)
+skills/autonomous-ai-agents/<name>/     agent orchestration and substrate
+                                        (10)
+                                        (65 skills total)
          /evals/evals.json    prompts + objective assertions
          /references/*.md     load-conditioned notes: org conventions + deep-dives
 docs/                      canonical agent-facing knowledge: agent-workflow.md
@@ -39,23 +49,31 @@ of at most 200 chars, `version`, `author`, `license: Apache-2.0`, `platforms`,
 fixed section order `When to Use / Procedure / Pitfalls / Verification /
 See also`.
 
-The catalog splits into two directories:
+The catalog splits into five Hermes-mirrored categories, each named for what
+its skills operate on:
 
-- `skills/workflow/` — the `sks-*` lifecycle skills (org-neutral workflow),
-  sharing the `sks-context` ecosystem skill that sets the environment
-  assumptions and doctrine every sibling builds on.
+- `skills/devops/` — operates a running system: release cut, patch backport,
+  milestone train, repo bootstrap, landing, maintenance.
+- `skills/software-development/` — operates on code: the authoring family
+  (`sks-edit` umbrella routing to the `sks-edit-<subject>` skills — ts, nix,
+  text, github-text, skill, sops-secrets, kubernetes-manifests — with shared
+  base references in `sks-edit-text/references/`), the local code loop
+  (dev, review, commit, jj stack surgery), and the GitHub code-review loop
+  (issue, PR, comment, discussion, triage and its notification sweep).
   `sks-review` routes both the org-repo PR pass and the upstream NixOS
-  review strategy (`skills/workflow/sks-review/references/nixpkgs.md`).
+  review strategy
+  (`skills/software-development/sks-review/references/nixpkgs.md`).
   `cpn-release-patch` covers cloud-pi-native specifics.
-- `skills/edit/` — the authoring family: `sks-edit` is the umbrella whose
-  match table routes to the `sks-edit-<subject>` skills (ts, nix, text,
-  github-text, skill, sops-secrets, kubernetes-manifests).
-- `skills/audit/` — the audit family: `sks-audit` is the umbrella routing
+- `skills/security/` — the audit family: `sks-audit` is the umbrella routing
   each surface to its `sks-audit-<surface>` sibling.
+- `skills/productivity/` — operates on information about work: planning,
+  board loops, reporting, context, docs, gists.
+- `skills/autonomous-ai-agents/` — agent orchestration and substrate
+  (fan-out, swarm, curation, identity switching, sandbox).
 
 Org specifics never live in the body: they sit in per-skill
 `references/<org>.md` files such as
-`skills/workflow/sks-commit/references/shikanime.md`
+`skills/software-development/sks-commit/references/shikanime.md`
 and `.../cloud-pi-native.md`, and load only when working in that org.
 `references/` also holds org-neutral deep-dives pulled out of bodies —
 long recipes and recovery tables — each behind an explicit load condition.
@@ -91,7 +109,7 @@ sit in `sks-context`, `sks-doc`, `sks-plan` and `sks-curate`.
   never ship in this repo; the catalog ships only its own families.
 - **Registration is triple**: a skill exists only when it appears in the
   `skills/` tree, the `README.md` catalog table, and both manifests,
-  `skills.json` plus `package.json` `agents.skills`. All 66 entries are
+  `skills.json` plus `package.json` `agents.skills`. All 65 entries are
   consistent across the four surfaces.
 
 ## Dev Environment
