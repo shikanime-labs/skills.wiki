@@ -8,8 +8,8 @@ out and what each piece is for.
 
 ```
 skills/devops/<name>/SKILL.md           operates a running system: release cut,
-                                        patch backport, milestone train, repo
-                                        bootstrap, landing, maintenance (5)
+                                        milestone train, repo bootstrap,
+                                        landing, maintenance (4)
 skills/software-development/<name>/     operates on code: the authoring family
                                         (`sks-edit` umbrella routing to
                                         `sks-edit-<subject>`, shared base
@@ -24,7 +24,7 @@ skills/productivity/<name>/SKILL.md     information about work: planning, board
                                         (6)
 skills/autonomous-ai-agents/<name>/     agent orchestration and substrate
                                         (10)
-                                        (64 skills total)
+                                        (63 skills total)
          /evals/evals.json    prompts + objective assertions
          /references/*.md     load-conditioned notes: org conventions + deep-dives
 docs/                      canonical agent-facing knowledge: agent-workflow.md
@@ -63,7 +63,6 @@ its skills operate on:
   `sks-review` routes both the org-repo PR pass and the upstream NixOS
   review strategy
   (`skills/software-development/sks-review/references/nixpkgs.md`).
-  `cpn-release-patch` covers cloud-pi-native specifics.
 - `skills/security/` — the audit family: `sks-audit` is the umbrella routing
   each surface to its `sks-audit-<surface>` sibling.
 - `skills/productivity/` — operates on information about work: planning,
@@ -109,7 +108,7 @@ sit in `sks-context`, `sks-doc`, `sks-plan` and `sks-curate`.
   never ship in this repo; the catalog ships only its own families.
 - **Registration is triple**: a skill exists only when it appears in the
   `skills/` tree, the `README.md` catalog table, and both manifests,
-  `skills.json` plus `package.json` `agents.skills`. All 64 entries are
+  `skills.json` plus `package.json` `agents.skills`. All 63 entries are
   consistent across the four surfaces.
 
 ## Dev Environment
