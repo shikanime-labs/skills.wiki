@@ -15,7 +15,7 @@ skills/software-development/<name>/     operates on code: the authoring family
                                         `sks-edit-<subject>`, shared base
                                         references in `sks-edit-text/
                                         references/`), the local code loop,
-                                        the GitHub code-review loop (32)
+                                        the GitHub code-review loop (33)
 skills/security/<name>/SKILL.md         audit surfaces; `sks-audit` is the
                                         umbrella routing to the
                                         `sks-audit-<surface>` skills (11)
@@ -24,7 +24,7 @@ skills/productivity/<name>/SKILL.md     information about work: planning, board
                                         (6)
 skills/autonomous-ai-agents/<name>/     agent orchestration and substrate
                                         (10)
-                                        (63 skills total)
+                                        (64 skills total)
          /evals/evals.json    prompts + objective assertions
          /references/*.md     load-conditioned notes: org conventions + deep-dives
 docs/                      canonical agent-facing knowledge: agent-workflow.md
@@ -36,7 +36,7 @@ package.json               npm mirror of the manifest (agents.skills)
 pyproject.toml             Python dev stack manifest (ruff for catalog scripts)
 README.md                  installation + full catalog table
 AGENTS.md                  repo conventions (VCS, commits, protection)
-.github/workflows/         CI (Integration, Nix, Release, Format)
+.github/workflows/         CI (Integration, Nix, Release)
 ```
 
 ## Skill Directories
@@ -108,7 +108,7 @@ sit in `sks-context`, `sks-doc`, `sks-plan` and `sks-curate`.
   never ship in this repo; the catalog ships only its own families.
 - **Registration is triple**: a skill exists only when it appears in the
   `skills/` tree, the `README.md` catalog table, and both manifests,
-  `skills.json` plus `package.json` `agents.skills`. All 63 entries are
+  `skills.json` plus `package.json` `agents.skills`. All 64 entries are
   consistent across the four surfaces.
 
 ## Dev Environment

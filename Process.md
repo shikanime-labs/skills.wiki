@@ -22,7 +22,7 @@ pinned to `main@origin`. Never author in a dirty checkout.
   final body edit.
 - Registered in all three surfaces: `README.md` table, `skills.json`,
   `package.json` `agents.skills`.
-- Markdown wrapped at 80 columns. MD013/MD032 are the common CI failures.
+- Markdown wrapped at 80 columns. MD013/MD032 are the common rumdl failures.
 
 ## Commit
 
@@ -38,11 +38,9 @@ trailer. Run `nix fmt` before committing.
 [Integration](https://github.com/shikanime-labs/skills/blob/main/.github/workflows/integration.yaml)
 fires on non-draft PRs to `main` and `gh/*/*/base` and calls
 [nix.yaml](https://github.com/shikanime-labs/skills/blob/main/.github/workflows/nix.yaml):
-Nix checks across a matrix with Cachix push. A separate
-[Format](https://github.com/shikanime-labs/skills/blob/main/.github/workflows/format.yaml)
-workflow runs `uvx rumdl check skills/` on every PR, failing CI on markdown
-drift. Locally the same gates run as `nix develop -c nix fmt` under treefmt
-including rumdl, and the evals assertions.
+Nix checks across a matrix with Cachix push. Markdown linting is a local
+gate, not a CI job: `nix develop -c nix fmt` runs under treefmt including
+rumdl, alongside the evals assertions.
 
 ## Review
 
