@@ -24,7 +24,9 @@ skills/productivity/<name>/SKILL.md     information about work: planning, board
                                         (6)
 skills/autonomous-ai-agents/<name>/     agent orchestration and substrate
                                         (10)
-                                        (64 skills total)
+skills/hermes-agent-overrides/          standalone runtime fixes layering over
+                                        the Hermes builtin (1)
+                                        (65 skills total)
          /evals/evals.json    prompts + objective assertions
          /references/*.md     load-conditioned notes: org conventions + deep-dives
 docs/                      canonical agent-facing knowledge: agent-workflow.md
@@ -50,7 +52,8 @@ fixed section order `When to Use / Procedure / Pitfalls / Verification /
 See also`.
 
 The catalog splits into five Hermes-mirrored categories, each named for what
-its skills operate on:
+its skills operate on, plus the standalone `skills/hermes-agent-overrides/`
+which layers over the Hermes builtin rather than a catalog base:
 
 - `skills/devops/` — operates a running system: release cut, patch backport,
   milestone train, repo bootstrap, landing, maintenance.
@@ -108,7 +111,7 @@ sit in `sks-context`, `sks-doc`, `sks-plan` and `sks-curate`.
   never ship in this repo; the catalog ships only its own families.
 - **Registration is triple**: a skill exists only when it appears in the
   `skills/` tree, the `README.md` catalog table, and both manifests,
-  `skills.json` plus `package.json` `agents.skills`. All 64 entries are
+  `skills.json` plus `package.json` `agents.skills`. All 65 entries are
   consistent across the four surfaces.
 
 ## Dev Environment
