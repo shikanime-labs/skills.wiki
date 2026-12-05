@@ -18,7 +18,7 @@ skills/software-development/<name>/     operates on code: the authoring family
                                         the GitHub code-review loop (33)
 skills/security/<name>/SKILL.md         audit surfaces; `sks-audit` is the
                                         umbrella routing to the
-                                        `sks-audit-<surface>` skills (11)
+                                        `sks-audit-<surface>` skills (12)
 skills/productivity/<name>/SKILL.md     information about work: planning, board
                                         loops, reporting, context, docs, gists
                                         (6)
@@ -26,7 +26,7 @@ skills/autonomous-ai-agents/<name>/     agent orchestration and substrate
                                         (10)
 skills/hermes-agent-overrides/          standalone runtime fixes layering over
                                         the Hermes builtin (1)
-                                        (65 skills total)
+                                        (66 skills total)
          /evals/evals.json    prompts + objective assertions
          /references/*.md     load-conditioned notes: org conventions + deep-dives
 docs/                      canonical agent-facing knowledge: agent-workflow.md
