@@ -11,11 +11,13 @@ skills/devops/<name>/SKILL.md           operates a running system: release cut,
                                         milestone train, repo bootstrap,
                                         landing, maintenance (4)
 skills/software-development/<name>/     operates on code: the authoring family
-                                        (`sks-edit` knowledge-base skill: lean
-                                        SKILL.md routing index, one topic
-                                        file per surface under
-                                        `references/`), the local code loop,
-                                        the GitHub code-review loop (26)
+                                        (`sks-edit` and `sks-check`
+                                        knowledge-base skills: lean SKILL.md
+                                        routing index, one topic file per
+                                        surface under `references/`;
+                                        sks-check owns the shared testing
+                                        toolchain), the local code loop,
+                                        the GitHub code-review loop (27)
 skills/security/<name>/SKILL.md         audit surfaces; `sks-audit` is a
                                         knowledge-base skill indexing each
                                         surface as a `references/<surface>.md`
@@ -27,7 +29,7 @@ skills/autonomous-ai-agents/<name>/     agent orchestration and substrate
                                         (10)
 skills/hermes-agent-overrides/          standalone runtime fixes layering over
                                         the Hermes builtin (1)
-                                        (48 skills total)
+                                        (49 skills total)
          /evals/              evals.json + per-topic <topic>.json prompts +
                               objective assertions, run-eval-<topic>.sh runners
          /scripts/            shared toolchain for knowledge-base skills
@@ -66,8 +68,10 @@ which layers over the Hermes builtin rather than a catalog base:
   topic file per surface under `references/` — ts, nix, text, github-text,
   skill, sops-secrets, kubernetes-manifests — each topic's detail files
   flattened to `references/<topic>-<name>.md`, per-topic evals and
-  `run-eval-<topic>.sh` runners under the skill-root `evals/`, and the
-  shared verification toolchain under `scripts/`), the local code loop
+  `run-eval-<topic>.sh` runners under the skill-root `evals/`), the shared
+  testing toolchain (`sks-check`: knowledge-base skill owning `probe.py`,
+  `verify_topic.py` and `eval_harness.py` under its `scripts/`, consumed by
+  the other skills' evals), the local code loop
   (dev, review, commit, jj stack surgery), and the GitHub code-review loop
   (issue, PR, comment, discussion, triage and its notification sweep).
   `sks-review` is a knowledge-base skill routing the PR and issue review
@@ -122,7 +126,7 @@ sit in `sks-context`, `sks-doc`, `sks-plan` and `sks-curate`.
   never ship in this repo; the catalog ships only its own families.
 - **Registration is triple**: a skill exists only when it appears in the
   `skills/` tree, the `README.md` catalog table, and both manifests,
-  `skills.json` plus `package.json` `agents.skills`. All 48 entries are
+  `skills.json` plus `package.json` `agents.skills`. All 49 entries are
   consistent across the four surfaces.
 
 ## Dev Environment
