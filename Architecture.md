@@ -15,7 +15,7 @@ skills/software-development/<name>/     operates on code: the authoring family
                                         SKILL.md routing index, one topic
                                         file per surface under
                                         `references/`), the local code loop,
-                                        the GitHub code-review loop (29)
+                                        the GitHub code-review loop (26)
 skills/security/<name>/SKILL.md         audit surfaces; `sks-audit` is a
                                         knowledge-base skill indexing each
                                         surface as a `references/<surface>.md`
@@ -27,7 +27,7 @@ skills/autonomous-ai-agents/<name>/     agent orchestration and substrate
                                         (10)
 skills/hermes-agent-overrides/          standalone runtime fixes layering over
                                         the Hermes builtin (1)
-                                        (51 skills total)
+                                        (48 skills total)
          /evals/              evals.json + per-topic <topic>.json prompts +
                               objective assertions, run-eval-<topic>.sh runners
          /scripts/            shared toolchain for knowledge-base skills
@@ -70,9 +70,10 @@ which layers over the Hermes builtin rather than a catalog base:
   shared verification toolchain under `scripts/`), the local code loop
   (dev, review, commit, jj stack surgery), and the GitHub code-review loop
   (issue, PR, comment, discussion, triage and its notification sweep).
-  `sks-review` routes both the org-repo PR pass and the upstream NixOS
-  review strategy
-  (`skills/software-development/sks-review/references/nixpkgs.md`).
+  `sks-review` is a knowledge-base skill routing the PR and issue review
+  passes plus the nixpkgs, nixos-modules, and skills surfaces through
+  `references/<topic>.md` topic files under
+  `skills/software-development/sks-review/`.
 - `skills/security/` — the audit family: `sks-audit` is a knowledge-base
   skill whose Surfaces table indexes one `references/<surface>.md` topic
   file per audit surface, detail files flattened to
@@ -121,7 +122,7 @@ sit in `sks-context`, `sks-doc`, `sks-plan` and `sks-curate`.
   never ship in this repo; the catalog ships only its own families.
 - **Registration is triple**: a skill exists only when it appears in the
   `skills/` tree, the `README.md` catalog table, and both manifests,
-  `skills.json` plus `package.json` `agents.skills`. All 51 entries are
+  `skills.json` plus `package.json` `agents.skills`. All 48 entries are
   consistent across the four surfaces.
 
 ## Dev Environment
