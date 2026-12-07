@@ -11,14 +11,15 @@ skills/devops/<name>/SKILL.md           operates a running system: release cut,
                                         milestone train, repo bootstrap,
                                         landing, maintenance (4)
 skills/software-development/<name>/     operates on code: the authoring family
-                                        (`sks-edit` umbrella routing to
-                                        `sks-edit-<subject>`, shared base
-                                        references in `sks-edit-text/
-                                        references/`), the local code loop,
-                                        the GitHub code-review loop (33)
-skills/security/<name>/SKILL.md         audit surfaces; `sks-audit` is the
-                                        umbrella routing to the
-                                        `sks-audit-<surface>` skills (13)
+                                        (`sks-edit` knowledge-base skill: lean
+                                        SKILL.md routing index, one topic
+                                        file per surface under
+                                        `references/`), the local code loop,
+                                        the GitHub code-review loop (29)
+skills/security/<name>/SKILL.md         audit surfaces; `sks-audit` is a
+                                        knowledge-base skill indexing each
+                                        surface as a `references/<surface>.md`
+                                        topic file (1)
 skills/productivity/<name>/SKILL.md     information about work: planning, board
                                         loops, reporting, context, docs, gists
                                         (6)
@@ -26,9 +27,10 @@ skills/autonomous-ai-agents/<name>/     agent orchestration and substrate
                                         (10)
 skills/hermes-agent-overrides/          standalone runtime fixes layering over
                                         the Hermes builtin (1)
-                                        (67 skills total)
+                                        (51 skills total)
          /evals/evals.json    prompts + objective assertions
-         /references/*.md     load-conditioned notes: org conventions + deep-dives
+         /references/*.md     load-conditioned notes: org conventions,
+                              deep-dives, knowledge-base topic files
 docs/                      canonical agent-facing knowledge: agent-workflow.md
                            (skill map by concern) + authoring-practices.md
 profiles/<name>/           one Hermes profile distribution per directory
@@ -58,16 +60,19 @@ which layers over the Hermes builtin rather than a catalog base:
 - `skills/devops/` — operates a running system: release cut, patch backport,
   milestone train, repo bootstrap, landing, maintenance.
 - `skills/software-development/` — operates on code: the authoring family
-  (`sks-edit` umbrella routing to the `sks-edit-<subject>` skills — ts, nix,
-  text, github-text, skill, sops-secrets, kubernetes-manifests — with shared
-  base references in `sks-edit-text/references/`), the local code loop
+  (`sks-edit` is a knowledge-base skill: lean `SKILL.md` routing index, one
+  topic file per surface under `references/` — ts, nix, text, github-text,
+  skill, sops-secrets, kubernetes-manifests — each topic's detail files and
+  evals nested under `references/<topic>/`), the local code loop
   (dev, review, commit, jj stack surgery), and the GitHub code-review loop
   (issue, PR, comment, discussion, triage and its notification sweep).
   `sks-review` routes both the org-repo PR pass and the upstream NixOS
   review strategy
   (`skills/software-development/sks-review/references/nixpkgs.md`).
-- `skills/security/` — the audit family: `sks-audit` is the umbrella routing
-  each surface to its `sks-audit-<surface>` sibling.
+- `skills/security/` — the audit family: `sks-audit` is a knowledge-base
+  skill whose Surfaces table indexes one `references/<surface>.md` topic
+  file per audit surface, deep-dives and scripts nested under
+  `references/<surface>/`.
 - `skills/productivity/` — operates on information about work: planning,
   board loops, reporting, context, docs, gists.
 - `skills/autonomous-ai-agents/` — agent orchestration and substrate
@@ -111,7 +116,7 @@ sit in `sks-context`, `sks-doc`, `sks-plan` and `sks-curate`.
   never ship in this repo; the catalog ships only its own families.
 - **Registration is triple**: a skill exists only when it appears in the
   `skills/` tree, the `README.md` catalog table, and both manifests,
-  `skills.json` plus `package.json` `agents.skills`. All 65 entries are
+  `skills.json` plus `package.json` `agents.skills`. All 51 entries are
   consistent across the four surfaces.
 
 ## Dev Environment
