@@ -28,7 +28,9 @@ skills/autonomous-ai-agents/<name>/     agent orchestration and substrate
 skills/hermes-agent-overrides/          standalone runtime fixes layering over
                                         the Hermes builtin (1)
                                         (51 skills total)
-         /evals/evals.json    prompts + objective assertions
+         /evals/              evals.json + per-topic <topic>.json prompts +
+                              objective assertions, run-eval-<topic>.sh runners
+         /scripts/            shared toolchain for knowledge-base skills
          /references/*.md     load-conditioned notes: org conventions,
                               deep-dives, knowledge-base topic files
 docs/                      canonical agent-facing knowledge: agent-workflow.md
@@ -62,8 +64,10 @@ which layers over the Hermes builtin rather than a catalog base:
 - `skills/software-development/` — operates on code: the authoring family
   (`sks-edit` is a knowledge-base skill: lean `SKILL.md` routing index, one
   topic file per surface under `references/` — ts, nix, text, github-text,
-  skill, sops-secrets, kubernetes-manifests — each topic's detail files and
-  evals nested under `references/<topic>/`), the local code loop
+  skill, sops-secrets, kubernetes-manifests — each topic's detail files
+  flattened to `references/<topic>-<name>.md`, per-topic evals and
+  `run-eval-<topic>.sh` runners under the skill-root `evals/`, and the
+  shared verification toolchain under `scripts/`), the local code loop
   (dev, review, commit, jj stack surgery), and the GitHub code-review loop
   (issue, PR, comment, discussion, triage and its notification sweep).
   `sks-review` routes both the org-repo PR pass and the upstream NixOS
@@ -71,8 +75,9 @@ which layers over the Hermes builtin rather than a catalog base:
   (`skills/software-development/sks-review/references/nixpkgs.md`).
 - `skills/security/` — the audit family: `sks-audit` is a knowledge-base
   skill whose Surfaces table indexes one `references/<surface>.md` topic
-  file per audit surface, deep-dives and scripts nested under
-  `references/<surface>/`.
+  file per audit surface, detail files flattened to
+  `references/<surface>-<name>.md`, per-surface evals and runners under
+  `evals/`, and the audit scripts under `scripts/`.
 - `skills/productivity/` — operates on information about work: planning,
   board loops, reporting, context, docs, gists.
 - `skills/autonomous-ai-agents/` — agent orchestration and substrate

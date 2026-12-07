@@ -18,8 +18,8 @@ pinned to `main@origin`. Never author in a dirty checkout.
 - Description: imperative `Use when …`, ≤200 characters.
 - Body section order: `When to Use / Procedure / Pitfalls / Verification /
   See also`. Use `## Pitfalls`, never `## Gotchas`.
-- `evals/evals.json` updated in the same commit; assertions must survive the
-  final body edit.
+- `evals/evals.json` (plus any per-topic `evals/<topic>.json`) updated in
+  the same commit; assertions must survive the final body edit.
 - Registered in all three surfaces: `README.md` table, `skills.json`,
   `package.json` `agents.skills`.
 - Markdown wrapped at 80 columns. MD013/MD032 are the common rumdl failures.
