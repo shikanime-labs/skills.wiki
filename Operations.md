@@ -27,9 +27,10 @@ Scheduled or on-demand audits that enumerate the catalog against reality:
   `package.json` `agents.skills` vs the `README.md` table. An unregistered
   skill is invisible to installers. Grep all surfaces for the name.
 - **Eval health** — every skill carries `evals/evals.json`; knowledge-base
-  skills add per-topic `evals/<topic>.json` with a `run-eval-<topic>.sh`
-  runner; assertions must survive the final body edit and re-run after the
-  last change.
+  skills add per-topic `evals/<topic>.json` with objective assertions.
+  Verification and eval staging are documented procedures in `sks-review`
+  `references/toolchain.md` — no shipped runners. Assertions must survive
+  the final body edit and re-run after the last change.
 - **Sync sweeps** on local agents compare installed skills against the
   catalog and adopt valuable missing shared skills. Never edit user-owned
   skills with `created_by=None`; suggest upstream edits instead.
