@@ -102,7 +102,7 @@ Read the file only when its condition fires.
 `distribution.yaml` with name, version, description, and author; a `SOUL.md` persona;
 `config.yaml` settings; `cron/jobs.json` scheduled prompts. Current profiles are
 `coder`, `commander`, `designer`, and `neuromancer` — each ships one
-`weekly-veille-technologique` cron job, and every profile's CLI toolsets
+`weekly-watch-technology` cron job, and every profile's CLI toolsets
 include the kanban tools so each specialist can read and route board work.
 Install with
 `hermes profile install --name <name> --force profiles/<name>`. Credential
