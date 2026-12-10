@@ -9,24 +9,24 @@ out and what each piece is for.
 ```
 skills/devops/<name>/SKILL.md           operates a running system: release cut,
                                         milestone train, repo bootstrap,
-                                        landing, maintenance (4)
+                                        landing, maintenance (6)
 skills/software-development/<name>/     operates on code: the authoring family
                                         (`sks-edit` and `sks-review` are
                                         knowledge-base skills: lean SKILL.md
                                         routing index, one topic file per
                                         surface under `references/`), the
                                         local code loop, the GitHub
-                                        code-review loop (26)
+                                        code-review loop (25)
 skills/security/<name>/SKILL.md         audit surfaces; `sks-audit` is a
                                         knowledge-base skill indexing each
                                         surface as a `references/<surface>.md`
                                         topic file (1)
 skills/productivity/<name>/SKILL.md     information about work: planning, board
-                                        loops, reporting, context, docs, gists
-                                        (6)
+                                        loops, reporting, context, docs, gists,
+                                        morning brief (7)
 skills/autonomous-ai-agents/<name>/     agent orchestration and substrate
                                         (10)
-                                        (47 skills total)
+                                        (49 skills total)
 <skill>/evals/               evals.json + per-topic <topic>.json prompts +
                              objective assertions; verification and eval
                              staging are documented procedures (sks-review
@@ -84,7 +84,8 @@ its skills operate on:
   the sweep scripts under `scripts/`.
 - `skills/productivity/` — operates on information about work: planning,
   board loops, reporting (`sks-report` owns both the end-of-loop status
-  block and the durable analytical artifact), context, docs, gists.
+  block and the durable analytical artifact), context, docs, gists, and the
+  session morning brief (`sks-bonjour`).
 - `skills/autonomous-ai-agents/` — agent orchestration and substrate
   (fan-out, swarm, curation, identity switching, sandbox).
 
@@ -131,7 +132,7 @@ sit in `sks-context`, `sks-doc`, `sks-plan` and `sks-curate`.
   never ship in this repo; the catalog ships only its own families.
 - **Registration is triple**: a skill exists only when it appears in the
   `skills/` tree, the `README.md` catalog table, and both manifests,
-  `skills.json` plus `package.json` `agents.skills`. All 47 entries are
+  `skills.json` plus `package.json` `agents.skills`. All 49 entries are
   consistent across the four surfaces.
 
 ## Dev Environment
