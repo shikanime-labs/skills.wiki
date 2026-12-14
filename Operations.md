@@ -17,7 +17,10 @@ ships through the normal dev loop — jj workspace off `main@origin`, commit per
    refresh evals, keep it loadable.
 3. **Ship** each unit through the dev loop described in [Process](Process).
 4. **Resync** landed skills to local Hermes agents via the tap, with
-   `hermes skills update` semantics per `references/shikanime.md`.
+   `hermes skills update` semantics per `references/shikanime.md`, and
+   dispatch across every installed profile with `hermes profile update
+   <name>` per profile (install-if-missing for uninstalled catalog
+   profiles) per `sks-selfupdate` `references/hermes-resync.md`.
 
 ## Catalog Sweeps
 
