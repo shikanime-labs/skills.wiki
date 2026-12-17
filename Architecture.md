@@ -16,7 +16,7 @@ skills/software-development/<name>/     operates on code: the authoring family
                                         routing index, one topic file per
                                         surface under `references/`), the
                                         local code loop, the GitHub
-                                        code-review loop (25)
+                                        code-review loop (21)
 skills/security/<name>/SKILL.md         audit surfaces; `sks-audit` is a
                                         knowledge-base skill indexing each
                                         surface as a `references/<surface>.md`
@@ -26,7 +26,7 @@ skills/productivity/<name>/SKILL.md     information about work: planning, board
                                         morning brief (7)
 skills/autonomous-ai-agents/<name>/     agent orchestration and substrate
                                         (10)
-                                        (49 skills total)
+                                        (45 skills total)
 <skill>/evals/               evals.json + per-topic <topic>.json prompts +
                              objective assertions; verification and eval
                              staging are documented procedures (sks-review
@@ -132,7 +132,7 @@ sit in `sks-context`, `sks-doc`, `sks-plan` and `sks-curate`.
   never ship in this repo; the catalog ships only its own families.
 - **Registration is triple**: a skill exists only when it appears in the
   `skills/` tree, the `README.md` catalog table, and both manifests,
-  `skills.json` plus `package.json` `agents.skills`. All 49 entries are
+  `skills.json` plus `package.json` `agents.skills`. All 45 entries are
   consistent across the four surfaces.
 
 ## Dev Environment
