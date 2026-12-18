@@ -99,14 +99,12 @@ Read the file only when its condition fires.
 
 ## Profiles
 
-`profiles/<name>/` carries one Hermes profile distribution per directory:
-`distribution.yaml` with name, version, description, and author; a `SOUL.md` persona;
-`config.yaml` settings; `cron/jobs.json` scheduled prompts. Current profiles are
-`coder`, `commander`, `designer`, and `neuromancer` — each ships one
-`weekly-watch-technology` cron job, and every profile's CLI toolsets
-include the kanban tools so each specialist can read and route board work.
-Install with
-`hermes profile install --name <name> --force profiles/<name>`. Credential
+`profiles/<name>/` carries one Hermes profile distribution per directory: a
+`distribution.yaml` with name, version, description, and author, and a
+`SOUL.md` persona. Current profiles are `coder`, `designer`, and `reviewer`.
+Profiles ship no `config.yaml` and no `cron/` directory: settings are declared
+by the host module, and scheduled prompts are not carried per profile. Install
+with `hermes profile install --name <name> --force profiles/<name>`. Credential
 values are blanked in-repo and filled after install.
 
 ## Canonical docs
