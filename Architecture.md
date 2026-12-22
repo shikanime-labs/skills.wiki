@@ -9,24 +9,22 @@ out and what each piece is for.
 ```
 skills/devops/<name>/SKILL.md           operates a running system: release cut,
                                         milestone train, repo bootstrap,
-                                        landing, maintenance (7)
+                                        landing, maintenance
 skills/software-development/<name>/     operates on code: the authoring family
                                         (`sks-edit` and `sks-review` are
                                         knowledge-base skills: lean SKILL.md
                                         routing index, one topic file per
                                         surface under `references/`), the
                                         local code loop, the GitHub
-                                        code-review loop (22)
+                                        code-review loop
 skills/security/<name>/SKILL.md         audit surfaces; `sks-audit` is a
                                         knowledge-base skill indexing each
                                         surface as a `references/<surface>.md`
-                                        topic file (1)
+                                        topic file
 skills/productivity/<name>/SKILL.md     information about work: planning, board
                                         loops, reporting, context, docs, gists,
-                                        morning brief (8)
+                                        morning brief
 skills/autonomous-ai-agents/<name>/     agent orchestration and substrate
-                                        (9)
-                                        (47 skills total)
 <skill>/evals/               evals.json + per-topic <topic>.json prompts +
                              objective assertions; verification and eval
                              staging are documented procedures (sks-review
@@ -131,8 +129,8 @@ sit in `sks-harness`, `sks-doc`, `sks-plan` and `sks-curate`.
   never ship in this repo; the catalog ships only its own families.
 - **Registration is triple**: a skill exists only when it appears in the
   `skills/` tree, the `README.md` catalog table, and both manifests,
-  `skills.json` plus `package.json` `agents.skills`. All 47 entries are
-  consistent across the four surfaces.
+  `skills.json` plus `package.json` `agents.skills`. Every entry is
+  consistent across the four surfaces; the count lives in `skills.json`.
 
 ## Dev Environment
 
