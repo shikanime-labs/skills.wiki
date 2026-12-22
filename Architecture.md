@@ -130,7 +130,8 @@ sit in `sks-harness`, `sks-doc`, `sks-plan` and `sks-curate`.
 - **Registration is triple**: a skill exists only when it appears in the
   `skills/` tree, the `README.md` catalog table, and both manifests,
   `skills.json` plus `package.json` `agents.skills`. Every entry is
-  consistent across the four surfaces; the count lives in `skills.json`.
+  consistent across the four surfaces. The count lives in
+  `skills.json`, never in prose.
 
 ## Dev Environment
 
