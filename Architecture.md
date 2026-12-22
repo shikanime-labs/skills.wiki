@@ -68,7 +68,9 @@ its skills operate on:
   topic file per surface under `references/` — ts, nix, text, github-text,
   skill, sops-secrets, kubernetes-manifests — each topic's detail files
   flattened to `references/<topic>-<name>.md`, per-topic evals under the
-  skill-root `evals/`), the local code loop
+  skill-root `evals/`), `sks-learn` distilling an external source into a
+  new skill with anatomy, registration, and evals linked back to
+  `sks-edit`, the local code loop
   (dev, review, commit, jj stack surgery), and the GitHub code-review loop
   (issue, PR, comment, discussion, triage and its notification sweep).
   `sks-review` is a knowledge-base skill routing the PR and issue review
