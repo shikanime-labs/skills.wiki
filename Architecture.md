@@ -9,24 +9,24 @@ out and what each piece is for.
 ```
 skills/devops/<name>/SKILL.md           operates a running system: release cut,
                                         milestone train, repo bootstrap,
-                                        landing, maintenance (6)
+                                        landing, maintenance (7)
 skills/software-development/<name>/     operates on code: the authoring family
                                         (`sks-edit` and `sks-review` are
                                         knowledge-base skills: lean SKILL.md
                                         routing index, one topic file per
                                         surface under `references/`), the
                                         local code loop, the GitHub
-                                        code-review loop (21)
+                                        code-review loop (22)
 skills/security/<name>/SKILL.md         audit surfaces; `sks-audit` is a
                                         knowledge-base skill indexing each
                                         surface as a `references/<surface>.md`
                                         topic file (1)
 skills/productivity/<name>/SKILL.md     information about work: planning, board
                                         loops, reporting, context, docs, gists,
-                                        morning brief (7)
+                                        morning brief (8)
 skills/autonomous-ai-agents/<name>/     agent orchestration and substrate
-                                        (10)
-                                        (45 skills total)
+                                        (9)
+                                        (47 skills total)
 <skill>/evals/               evals.json + per-topic <topic>.json prompts +
                              objective assertions; verification and eval
                              staging are documented procedures (sks-review
@@ -66,9 +66,9 @@ its skills operate on:
 - `skills/software-development/` — operates on code: the authoring family
   (`sks-edit` is a knowledge-base skill: lean `SKILL.md` routing index, one
   topic file per surface under `references/` — ts, nix, text, github-text,
-  skill, sops-secrets, kubernetes-manifests — each topic's detail files
-  flattened to `references/<topic>-<name>.md`, per-topic evals under the
-  skill-root `evals/`), `sks-learn` distilling an external source into a
+  markdown-prose, skill, sops-secrets, kubernetes-manifests — each indexed
+  from `SKILL.md`, with per-topic `evals/<topic>.json` under the skill
+  root), `sks-learn` distilling an external source into a
   new skill with anatomy, registration, and evals linked back to
   `sks-edit`, the local code loop
   (dev, review, commit, jj stack surgery), and the GitHub code-review loop
@@ -81,11 +81,10 @@ its skills operate on:
   carries topic verification, contrastive grading, and staged fixture evals.
 - `skills/security/` — the audit family: `sks-audit` is a knowledge-base
   skill whose Surfaces table indexes one `references/<surface>.md` topic
-  file per audit surface, detail files flattened to
-  `references/<surface>-<name>.md`, per-surface evals under `evals/`, and
-  the sweep scripts under `scripts/`.
+  file per audit surface, with per-topic `evals/<topic>.json` under the
+  skill root and the sweep scripts under `scripts/`.
 - `skills/productivity/` — operates on information about work: planning,
-  board loops, reporting (`sks-report` owns both the end-of-loop status
+  board loops, reporting (`sks-tldr` owns both the end-of-loop status
   block and the durable analytical artifact), context, docs, gists, and the
   session morning brief (`sks-bonjour`).
 - `skills/autonomous-ai-agents/` — agent orchestration and substrate
@@ -120,7 +119,7 @@ ledger when the harness has no board — and
 Agents read the repository, not the `.wiki.git` remote, so a workflow fact that
 lives only in the wiki is invisible at runtime — the wiki stays a rendered human
 index that links outward to these files. Entry pointers to `agent-workflow.md`
-sit in `sks-context`, `sks-doc`, `sks-plan` and `sks-curate`.
+sit in `sks-harness`, `sks-doc`, `sks-plan` and `sks-curate`.
 
 ## Provenance model
 
@@ -132,7 +131,7 @@ sit in `sks-context`, `sks-doc`, `sks-plan` and `sks-curate`.
   never ship in this repo; the catalog ships only its own families.
 - **Registration is triple**: a skill exists only when it appears in the
   `skills/` tree, the `README.md` catalog table, and both manifests,
-  `skills.json` plus `package.json` `agents.skills`. All 45 entries are
+  `skills.json` plus `package.json` `agents.skills`. All 47 entries are
   consistent across the four surfaces.
 
 ## Dev Environment
